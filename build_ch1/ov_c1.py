@@ -36,14 +36,15 @@ def vt(a): return V(a)
 
 # ------------------------------------------------------------------ title card (0 -> 1.5 s)
 def title_card(cv, t):
-    a = min(prog(t, 0.05, 0.4), 1 - prog(t, 1.12, 1.48))
+    # black card like the earlier chapters: kicker, big title, accent line, grey subtitle (0 -> 1.5 s)
+    a = min(prog(t, 0.05, 0.4), 1 - prog(t, 1.1, 1.48))
     if a <= 0: return
     sl = (1 - eo(prog(t, 0.05, 0.6))) * 14
-    dt(cv, 'CHAPTER 1', 'SemiBold', 24, ACC, W / 2, 400 + sl, a, sp=10)
-    dt(cv, "INDIA'S R&D GAP", 'ExtraBold', 112, WHITE, W / 2, 500 + sl, a)
-    lw = 340 * eo(prog(t, 0.2, 0.7))
-    if lw > 1: rrect(cv, (W / 2 - lw / 2, 584, W / 2 + lw / 2, 588), 1, fill=ACC, a=a)
-    dt(cv, 'THE INNOVATION CHALLENGE', 'SemiBold', 30, GRAY, W / 2, 640 + sl, a * eo(prog(t, 0.35, 0.8)), sp=8)
+    dt(cv, 'CHAPTER 1', 'SemiBold', 30, ACC, W / 2, 264 + sl, a, sp=12)
+    dt(cv, "INDIA'S R&D GAP", 'ExtraBold', 140, WHITE, W / 2, 392 + sl, a)
+    lw = 620 * eo(prog(t, 0.2, 0.75))
+    if lw > 1: rrect(cv, (W / 2 - lw / 2, 549, W / 2 + lw / 2, 555), 2, fill=ACC, a=a)
+    dt(cv, 'THE INNOVATION CHALLENGE', 'SemiBold', 36, GRAY, W / 2, 604 + sl, a * eo(prog(t, 0.35, 0.8)), sp=12)
 
 # ------------------------------------------------------------------ opening
 def s_open(cv, t):
@@ -135,7 +136,7 @@ def s_lead(cv, t, A):
         dt(cv, nm, 'Black', 104, WHITE, 120, 420, fa * eo(prog(t, ta, ta + 0.35)), 'l', dy=(1 - eo(prog(t, ta, ta + 0.4))) * 22)
         gp = eio(prog(t, V(r['g0']), V(r['g1'])))
         dt(cv, f"{r['val'] * gp:.2f}%", 'Black', 210, ACC, 120, 610, fa * (0.4 + 0.6 * gp), 'l')
-    A['scmp'].draw(cv, t, V(34.75), V(41.2))
+    A['scmp'].draw(cv, t, V(34.75), V(40.3))
     lower(cv, t, 20.8, 41.0, 'OECD MSTI  |  U.S. NSF (2026)  |  NBS CHINA (2026)', 1010)
 
 # ------------------------------------------------------------------ per capita
@@ -144,7 +145,7 @@ PC = [dict(name='INDIA', val=84, a=48.78, g0=51.7, g1=52.62, hl=True),
       dict(name='AMERICA', val=2827, a=56.02, g0=57.24, g1=59.9)]
 
 def s_percap(cv, t, A):
-    two(cv, t, 40.9, 45.0, 'PER CAPITA', 'R&D SPENDING', 470, 620, 150, d2=0.5)
+    two(cv, t, 41.1, 45.0, 'PER CAPITA', 'R&D SPENDING', 470, 620, 150, d2=0.5)
     t0, t1 = V(45.1), V(66.4)
     if not (t0 <= t <= t1 + 0.5): return
     ga = win(t, t0, t1, 0.4, 0.45)
