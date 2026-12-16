@@ -17,7 +17,7 @@ def count(c0,land,n=9,gn=0.6):
     out=[('tick',c0+(land-c0)*(k/n)**0.8,gn) for k in range(n)]; out.append(('impact',land,0.55)); return out
 st=lambda a,g=0.9:('stamp',V(a),g)
 tk=lambda a,g=0.8:('tick',V(a),g)
-ev=[('stamp',0.25,0.6),('whoosh_up',0.2,0.35)]
+ev=[('riser_short',0.55,0.8)]   # chapter-title riser, same timing/level as the earlier chapters
 ev+=[st(1.0),st(4.8),st(41.0),st(66.6),st(104.4),st(109.7),st(131.6,0.6),st(132.7,0.7)]
 ev+=[tk(a) for a in (3.2,7.2,7.88,20.8,22.98,26.12,28.38,30.82,34.86,48.78,53.42,56.02,62.2,69.64,72.76,78.64,81.8,89.6,94.0,101.2,101.65,115.08,118.22,120.94,125.38,128.2,128.9,134.9,135.9,137.64)]
 ev+=[('impact',V(97.6),0.55),('impact',V(134.04),0.4),('whoosh_up',V(9.1),0.7),('whoosh_up',V(34.65),0.7),('whoosh_up',V(137.1),0.5)]
